@@ -1,0 +1,8 @@
+# Tasarım ilham görselleri: yalnızca bizim için, yayına çıkmasın
+referanslar/
+
+# İşletim sistemi ve düzenleyici çöpleri
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
