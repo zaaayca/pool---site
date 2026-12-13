@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pool – Kazanamadığın teklife para ödeme</title>
+  <meta name="description" content="Pool, işverenlerle freelancer ve hizmet verenleri buluşturan, ödemeyi iş teslim edilene kadar emanette tutmayı planlayan bir hizmet pazaryeri. Şu an kuruluş aşamasında; ilk havuza katıl.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- 0. Kuruluş aşaması notu -->
+  <div class="test-seridi" role="note">
+    Pool kuruluş aşamasındadır. Şu an iş ilanı ve ödeme alınmıyor; platformun ilk kullanıcı kitlesini oluşturuyoruz.
+  </div>
+
+  <!-- Üst menü -->
+  <header class="ust-menu">
+    <a href="#" class="logo">Pool</a>
+    <nav aria-label="Ana menü">
+      <a href="#nasil-calisir">Nasıl çalışır</a>
+      <a href="#para-akisi">Para akışı</a>
+      <a href="#pool-link">Pool Link</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <a href="#basvuru" class="buton buton-kucuk">Havuza katıl</a>
+  </header>
+
+  <main>
+
+    <!-- 1. Hero -->
+    <section id="hero" class="hero">
+      <p class="etiket">Pool kuruluyor</p>
+      <h1>Kazanamadığın teklife para ödeme. Teslim almadığın işin parası güvende.</h1>
+      <p class="hero-alt">Pool kuruluyor. İlk hizmet veren ve işveren havuzuna katıl.</p>
+      <div class="buton-grubu">
+        <a href="#isveren-formu" class="buton buton-ana">İş ver</a>
+        <a href="#freelancer-formu" class="buton buton-ikincil">Freelancer / hizmet veren olarak katıl</a>
+      </div>
+      <ul class="hero-maddeler">
+        <li>Teklifin kabul edilmezse depozito geri döner</li>
+        <li>Ödeme, iş teslim edilene kadar emanette bekler</li>
+        <li>Bir işe en fazla 5 teklif gelir</li>
+      </ul>
+    </section>
+
+    <!-- 2. Sorun -->
+    <section id="sorun" class="bolum">
+      <p class="etiket">Sorun</p>
+      <h2>Tasarım işinde iki taraf da kaybedebiliyor</h2>
+      <div class="kartlar">
+        <article class="kart">
+          <h3>Geri gelmeyen teklif ücretleri</h3>
+          <p>Birçok platformda teklif vermek için para ya da kredi harcıyorsun. İşi alamasan da o para geri gelmiyor.</p>
+        </article>
+        <article class="kart">
+          <h3>Ödenmeyen işler</h3>
+          <p>İş teslim ediliyor ama ödeme gecikiyor ya da hiç gelmiyor. İşveren tarafında da tersi oluyor: para peşin gidiyor, iş gelmiyor.</p>
+        </article>
+        <article class="kart">
+          <h3>Bitmeyen revizyonlar</h3>
+          <p>Baştan ne konuşulduğu net değilse "bir değişiklik daha" hiç bitmiyor. Kimse neyin söz verildiğini kanıtlayamıyor.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Nasıl çalışır -->
+    <section id="nasil-calisir" class="bolum">
+      <p class="etiket">Nasıl çalışır</p>
+      <h2>Pool açıldığında böyle işleyecek</h2>
+
+      <div class="sekmeler" role="tablist" aria-label="Kimin için">
+        <button class="sekme" role="tab" aria-selected="true" aria-controls="sekme-isveren" id="sekme-btn-isveren">İşveren için</button>
+        <button class="sekme" role="tab" aria-selected="false" aria-controls="sekme-freelancer" id="sekme-btn-freelancer">Freelancer / hizmet veren için</button>
+      </div>
+
+      <div class="sekme-icerik" id="sekme-isveren" role="tabpanel" aria-labelledby="sekme-btn-isveren">
+        <ol class="adimlar">
+          <li>
+            <h3>İşini anlat</h3>
+            <p>Ne istediğini, teslimde hangi dosyaların lazım olduğunu ve ne zamana ihtiyacın olduğunu yaz.</p>
+          </li>
+          <li>
+            <h3>En fazla 5 teklif al</h3>
+            <p>Her teklifte tutar, süre, teslim edilecek dosyalar ve revizyon sayısı açıkça yazar. Karşılaştırıp birini seç.</p>
+          </li>
+          <li>
+            <h3>Ödemeyi emanete bırak</h3>
+            <p>Teklifi kabul edince iş tutarını ve %5 hizmet bedelini ödersin. Para freelancer'a gitmez, teslime kadar emanette bekler. 2.000 TL üstü işler iki aşamada ödenir: taslakta %40, finalde %60.</p>
+          </li>
+          <li>
+            <h3>Önizlemeyi incele</h3>
+            <p>Freelancer önce filigranlı bir önizleme yükler. Teklifteki şartlara uyup uymadığına bakarsın.</p>
+          </li>
+          <li>
+            <h3>Onayla, dosyaların açılsın</h3>
+            <p>Onaylayınca final ve kaynak dosyalar sana açılır, ödeme freelancer'a geçer. 48 saat içinde itiraz etmezsen iş otomatik onaylanır.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="sekme-icerik" id="sekme-freelancer" role="tabpanel" aria-labelledby="sekme-btn-freelancer">
+        <ol class="adimlar">
+          <li>
+            <h3>İşi incele, teklif ver</h3>
+            <p>Tutarı, süreyi, teslim edeceğin dosyaları ve revizyon sayısını teklifine yaz. Bir işe en fazla 5 teklif gelir; kalabalıkta kaybolmazsın.</p>
+          </li>
+          <li>
+            <h3>%5 depozito yatır</h3>
+            <p>Teklif tutarının %5'ini depozito olarak yatırırsın. Teklifin kabul edilmezse ya da 5 gün içinde cevap gelmezse depozitonun tamamı sana geri döner.</p>
+          </li>
+          <li>
+            <h3>Kabul edilirse işe başla</h3>
+            <p>İşveren ödemeyi emanete bıraktığında başlarsın. Para orada olduğu için "ödenecek mi?" diye düşünmezsin.</p>
+          </li>
+          <li>
+            <h3>Filigranlı önizleme yükle</h3>
+            <p>Önce önizlemeyi paylaşırsın. Final ve kaynak dosyalar onaydan sonra açılır; emeğin onaysız elden çıkmaz.</p>
+          </li>
+          <li>
+            <h3>Onayla birlikte ödemen gelsin</h3>
+            <p>İşveren onaylayınca ya da 48 saat itiraz gelmezse ödeme sana aktarılır.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Para akışı örneği -->
+    <section id="para-akisi" class="bolum">
+      <p class="etiket">Para akışı</p>
+      <h2>1.000 TL'lik bir işte para nereye gider?</h2>
+      <p class="bolum-giris">Gizli ücret yok. Pool, iş onaylandığında toplam %10 alır: yarısı işverenden, yarısı freelancer'dan.</p>
+
+      <ol class="akis">
+        <li><strong>Teklif:</strong> Freelancer 50 TL depozito yatırır. Teklif kabul edilmezse 50 TL'nin tamamı geri döner.</li>
+        <li><strong>Kabul:</strong> İşveren 1.000 TL + 50 TL hizmet bedeli, toplam 1.050 TL öder. Para emanette bekler.</li>
+        <li><strong>Onay:</strong> Freelancer'a 1.000 TL aktarılır. 50 TL depozito Pool payı olarak kalır; freelancer'ın net kazancı 950 TL olur.</li>
+      </ol>
+
+      <table class="para-tablosu">
+        <caption>1.000 TL'lik bir iş örneği</caption>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Normal</th>
+            <th scope="col">İlk kullanıcılar (ilk 5 iş)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Freelancer'ın teklif depozitosu</th>
+            <td>50 TL (%5)</td>
+            <td>30 TL (%3)</td>
+          </tr>
+          <tr>
+            <th scope="row">İşverenin ödediği</th>
+            <td>1.050 TL</td>
+            <td>1.030 TL</td>
+          </tr>
+          <tr>
+            <th scope="row">Freelancer'ın net kazancı</th>
+            <td>950 TL</td>
+            <td>970 TL</td>
+          </tr>
+          <tr>
+            <th scope="row">Pool'un payı</th>
+            <td>100 TL (%10)</td>
+            <td>60 TL (%6)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. Güvenceler -->
+    <section id="guvenceler" class="bolum">
+      <p class="etiket">Güvenceler</p>
+      <h2>Herkesi koruyan net kurallar</h2>
+      <div class="kartlar">
+        <article class="kart">
+          <h3>Emanette bekleyen ödeme</h3>
+          <p>İşverenin ödemesi iş onaylanana kadar kimseye geçmez. Teslim olmazsa işverene tam iade edilir.</p>
+        </article>
+        <article class="kart">
+          <h3>Önizleme ve final ayrı</h3>
+          <p>Önce filigranlı önizleme gelir. Final ve kaynak dosyalar ancak onaydan sonra açılır.</p>
+        </article>
+        <article class="kart">
+          <h3>Açık itiraz süreci</h3>
+          <p>İşverenin onay ya da itiraz için 48 saati var. Anlaşmazlıkta tek ölçü, kabul edilen teklifteki şartlardır: kapsam, dosyalar, süre ve revizyon sayısı.</p>
+        </article>
+        <article class="kart">
+          <h3>Büyük işlere iki aşama</h3>
+          <p>2.000 TL üstü işler taslakta %40, finalde %60 olarak ödenir. İki taraf da riski bölmüş olur.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Pool Link -->
+    <section id="pool-link" class="bolum">
+      <p class="etiket">Pool Link</p>
+      <h2>Kendi müşterin için de güvenli ödeme linki</h2>
+      <p class="bolum-giris">Müşteriyi Pool dışında mı buldun? Sorun değil. Pool Link ile ona bir ödeme linki gönderirsin; aynı emanet ve onay kuralları senin işin için de çalışır.</p>
+      <ol class="adimlar">
+        <li>
+          <h3>İşi ve tutarı yaz</h3>
+          <p>Kapsamı, teslim dosyalarını, süreyi ve revizyon sayısını belirle.</p>
+        </li>
+        <li>
+          <h3>Linki müşterine gönder</h3>
+          <p>WhatsApp'tan, e-postayla, nereden istersen.</p>
+        </li>
+        <li>
+          <h3>Müşteri öder, para bekler</h3>
+          <p>Ödeme teslime kadar emanette durur; ikiniz de içiniz rahat çalışırsınız.</p>
+        </li>
+        <li>
+          <h3>Onayla ödemen gelsin</h3>
+          <p>Müşterin onaylayınca ödeme sana aktarılır.</p>
+        </li>
+      </ol>
+      <p class="kucuk-not">Pool Link'in ücret ve koşullarını ilk kullanıcılarla konuşarak netleştiriyoruz.</p>
+    </section>
+
+    <!-- 7. Kategoriler -->
+    <section id="kategoriler" class="bolum">
+      <p class="etiket">Kategoriler</p>
+      <h2>İlk odağımız dijital tasarım</h2>
+      <ul class="kategori-listesi">
+        <li><h3>Logo ve kurumsal kimlik</h3><p>Logo, renk, yazı tipi, kartvizit.</p></li>
+        <li><h3>Sosyal medya görselleri</h3><p>Gönderi, hikâye, kapak ve reklam görselleri.</p></li>
+        <li><h3>Web ve mobil arayüz</h3><p>Site, uygulama ekranları, Figma tasarımları.</p></li>
+        <li><h3>Sunum tasarımı</h3><p>Yatırımcı, satış ve şirket sunumları.</p></li>
+        <li><h3>Ambalaj ve etiket</h3><p>Kutu, etiket ve ürün üstü tasarımlar.</p></li>
+        <li><h3>İllüstrasyon</h3><p>Karakter, kapak ve özel çizimler.</p></li>
+        <li><h3>Video ve motion</h3><p>Kısa video, animasyon ve hareketli grafikler.</p></li>
+      </ul>
+    </section>
+
+    <!-- 8. Şimdi ne oluyor? -->
+    <section id="simdi" class="bolum">
+      <p class="etiket">Şimdi ne oluyor?</p>
+      <h2>Pool'un ilk havuzunu birlikte kuruyoruz</h2>
+      <p class="bolum-giris">Pool henüz açılmadı. Şu an, platform açıldığında ilk işleri birlikte yapacağımız hizmet veren ve işveren kitlesini oluşturuyoruz. Başvuruları tek tek okuyoruz.</p>
+      <div class="iki-kolon">
+        <div>
+          <h3>Freelancer / hizmet veren isen</h3>
+          <ol class="adimlar adimlar-kisa">
+            <li>Formu doldur, portfolyonu paylaş.</li>
+            <li>Başvurunu okuyup ilk Pool kitlesini oluşturuyoruz.</li>
+            <li>Pool açıldığında ilk teklif verenler arasında olursun.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>İşveren isen</h3>
+          <ol class="adimlar adimlar-kisa">
+            <li>Ne tür bir işe ihtiyacın olduğunu anlat.</li>
+            <li>İhtiyaçlara göre doğru tasarımcı havuzunu kuruyoruz.</li>
+            <li>Pool açıldığında ilk iş verenler arasında olursun.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. İlk kullanıcılara özel -->
+    <section id="ilk-kullanicilar" class="bolum">
+      <p class="etiket">İlk kullanıcılara özel</p>
+      <h2>İlk 5 işinde komisyon %5 değil, %3</h2>
+      <p class="bolum-giris">Formu dolduran herkes için: Pool açıldığında ilk 5 işinde hem işveren hizmet bedeli hem freelancer kesintisi %3 olacak. Teklif depozitosu da %3'e iner.</p>
+      <p class="kucuk-not">Kesin koşullar platform açılışında kullanıcı sözleşmesinde yer alacak.</p>
+    </section>
+
+    <!-- 10. Kurucu notu -->
+    <section id="kurucu-notu" class="bolum">
+      <p class="etiket">Neden Pool'u kuruyoruz?</p>
+      <blockquote class="kurucu-notu">
+        <p>Pool'un fikri kendi deneyimimden çıktı. Ders vermek istediğimde karşılaştığım platformlarda her teklif için yüksek bir bedel ödemem gerekiyordu ve teklifim kabul edilmese bile bu para geri gelmiyordu. Emeğiyle kazanmak isteyen birinin daha işe başlamadan para kaybetmesi bana adil gelmedi. Pool'u bu yüzden kuruyoruz: Teklif vermek kimseye kaybettirmesin, ödeme de iş teslim edilene kadar ortada beklesin.</p>
+        <footer>Pool'un kurucusu</footer>
+      </blockquote>
+    </section>
+
+    <!-- 11. SSS -->
+    <section id="sss" class="bolum">
+      <p class="etiket">SSS</p>
+      <h2>Sık sorulan sorular</h2>
+      <div class="sss-listesi">
+        <details>
+          <summary>Pool şu an çalışıyor mu?</summary>
+          <p>Hayır. Pool kuruluş aşamasında; şu an iş ilanı ve ödeme alınmıyor. Platform açıldığında ilk işleri birlikte yapacağımız kitleyi oluşturuyoruz. Formu doldurursan açılıştan ilk sen haberdar olursun.</p>
+        </details>
+        <details>
+          <summary>Teklif depozitosu nedir, ne zaman geri alırım?</summary>
+          <p>Teklif verirken teklif tutarının %5'ini depozito olarak yatırırsın. Teklifin kabul edilmezse ya da işveren 5 gün içinde cevap vermezse depozitonun tamamı sana geri döner. Teklifin kabul edilirse depozito Pool payına sayılır.</p>
+        </details>
+        <details>
+          <summary>Bir işe kaç teklif gelebilir?</summary>
+          <p>En fazla 5. Böylece işveren teklifleri rahatça karşılaştırır, freelancer'lar da yüzlerce teklif arasında kaybolmaz.</p>
+        </details>
+        <details>
+          <summary>İşveren ne kadar öder?</summary>
+          <p>İş tutarı + %5 hizmet bedeli. 1.000 TL'lik bir iş için toplam 1.050 TL. Bu para iş onaylanana kadar emanette bekler.</p>
+        </details>
+        <details>
+          <summary>Freelancer ne kadar kazanır?</summary>
+          <p>İş tutarının %95'i. 1.000 TL'lik bir işte net 950 TL. Pool'un payı, teklif verirken yatırdığın depozitodan karşılanır.</p>
+        </details>
+        <details>
+          <summary>Önizleme ile final dosya arasındaki fark ne?</summary>
+          <p>Freelancer önce filigranlı bir önizleme yükler. İşveren onaylayınca ödeme serbest kalır, final ve kaynak dosyalar açılır.</p>
+        </details>
+        <details>
+          <summary>İşveren onaylamazsa ya da cevap vermezse ne olur?</summary>
+          <p>İşverenin onay ya da itiraz için 48 saati var. Bu sürede itiraz gelmezse iş otomatik olarak onaylanır ve ödeme freelancer'a aktarılır.</p>
+        </details>
+        <details>
+          <summary>Anlaşmazlık olursa neye bakılır?</summary>
+          <p>Tek ölçü kabul edilen teklifteki şartlardır: kapsam, teslim dosyaları, süre ve revizyon sayısı. Bu yüzden her teklifte bunlar açıkça yazılır.</p>
+        </details>
+        <details>
+          <summary>İş hiç teslim edilmezse?</summary>
+          <p>İşverene ödediği tutarın tamamı iade edilir.</p>
+        </details>
+        <details>
+          <summary>Büyük işlerde ödeme nasıl olur?</summary>
+          <p>2.000 TL üstü işler iki aşamada ödenir: taslak onaylanınca %40, final onaylanınca %60.</p>
+        </details>
+        <details>
+          <summary>Pool Link nedir?</summary>
+          <p>Pool dışında bulduğun kendi müşterine gönderebileceğin bir ödeme linki. Müşterin öder, para teslime kadar bekler, onaylanınca sana geçer.</p>
+        </details>
+        <details>
+          <summary>İlk kullanıcı avantajı nasıl işliyor?</summary>
+          <p>Formu dolduran herkes için, Pool açıldığında ilk 5 işte hem işveren hizmet bedeli hem freelancer kesintisi %5 yerine %3 olacak. Kesin koşullar açılışta kullanıcı sözleşmesinde yer alacak.</p>
+        </details>
+        <details>
+          <summary>Form bilgilerim ne için kullanılıyor?</summary>
+          <p>Yalnızca Pool hakkında seninle iletişime geçmek ve platformu ihtiyaçlara göre şekillendirmek için. Ayrıntılar <a href="kvkk.html">KVKK Aydınlatma Metni</a>'nde.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 12. Başvuru formları -->
+    <section id="basvuru" class="bolum">
+      <p class="etiket">Havuza katıl</p>
+      <h2>Pool'un ilk kitlesine katıl</h2>
+      <p class="bolum-giris">Önce birkaç kısa soru. Vaktin varsa devamındaki isteğe bağlı sorular, Pool'u senin ihtiyacına göre kurmamıza çok yardımcı olur.</p>
+
+      <!-- 9. İşveren başvuru formu -->
+      <form id="isveren-formu" class="form" novalidate>
+        <h3>İşveren başvurusu</h3>
+        <input type="hidden" name="form_turu" value="isveren">
+
+        <fieldset>
+          <legend>Kısa başvuru</legend>
+
+          <label for="i-tur">Ne tür bir tasarım işi?</label>
+          <select id="i-tur" name="is_turu" required>
+            <option value="">Seç</option>
+            <option>Logo ve kurumsal kimlik</option>
+            <option>Sosyal medya görselleri</option>
+            <option>Web / mobil arayüz tasarımı</option>
+            <option>Sunum tasarımı</option>
+            <option>Ambalaj / etiket</option>
+            <option>İllüstrasyon</option>
+            <option>Video / motion</option>
+            <option>Diğer</option>
+          </select>
+
+          <label for="i-aciklama">İşi 2–3 cümleyle anlat</label>
+          <textarea id="i-aciklama" name="is_aciklamasi" rows="3" required></textarea>
+
+          <p class="alan-baslik">Bütçe aralığın</p>
+          <div class="secenekler">
+            <label><input type="radio" name="butce" value="1.000 TL altı" required> 1.000 TL altı</label>
+            <label><input type="radio" name="butce" value="1.000–3.000 TL"> 1.000–3.000 TL</label>
+            <label><input type="radio" name="butce" value="3.000–7.500 TL"> 3.000–7.500 TL</label>
+            <label><input type="radio" name="butce" value="7.500 TL üstü"> 7.500 TL üstü</label>
+          </div>
+
+          <p class="alan-baslik">Ödemenin teslime kadar emanette tutulması karşılığında %5 hizmet bedeli sana makul geliyor mu?</p>
+          <div class="secenekler">
+            <label><input type="radio" name="hizmet_bedeli_makul" value="Evet" required> Evet</label>
+            <label><input type="radio" name="hizmet_bedeli_makul" value="Biraz fazla"> Biraz fazla</label>
+            <label><input type="radio" name="hizmet_bedeli_makul" value="Hayır"> Hayır</label>
+            <label><input type="radio" name="hizmet_bedeli_makul" value="Emin değilim"> Emin değilim</label>
+          </div>
+
+          <label for="i-ad">Adın</label>
+          <input type="text" id="i-ad" name="ad" autocomplete="name" required>
+
+          <label for="i-whatsapp">WhatsApp numaran</label>
+          <input type="tel" id="i-whatsapp" name="whatsapp" autocomplete="tel" placeholder="05xx xxx xx xx">
+
+          <label for="i-eposta">E-posta adresin</label>
+          <input type="email" id="i-eposta" name="eposta" autocomplete="email">
+          <p class="alan-ipucu">WhatsApp ya da e-postadan en az birini yaz.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>İsteğe bağlı: biraz daha anlat</legend>
+
+          <label for="i-sirket">Şirket adı (varsa)</label>
+          <input type="text" id="i-sirket" name="sirket" autocomplete="organization">
+
+          <label for="i-referans">Referans linkler (beğendiğin örnekler)</label>
+          <textarea id="i-referans" name="referans_linkler" rows="2"></textarea>
+
+          <p class="alan-baslik">Teslimde hangi dosyalar lazım?</p>
+          <div class="secenekler">
+            <label><input type="checkbox" name="dosyalar" value="PNG / JPG"> PNG / JPG</label>
+            <label><input type="checkbox" name="dosyalar" value="Kaynak dosya"> Kaynak dosya (AI, PSD vb.)</label>
+            <label><input type="checkbox" name="dosyalar" value="Figma"> Figma</label>
+            <label><input type="checkbox" name="dosyalar" value="Bilmiyorum"> Bilmiyorum</label>
+          </div>
+
+          <p class="alan-baslik">Ne zamana lazım?</p>
+          <div class="secenekler">
+            <label><input type="radio" name="ne_zaman" value="Bu hafta"> Bu hafta</label>
+            <label><input type="radio" name="ne_zaman" value="2 hafta içinde"> 2 hafta içinde</label>
+            <label><input type="radio" name="ne_zaman" value="1 ay içinde"> 1 ay içinde</label>
+            <label><input type="radio" name="ne_zaman" value="Esnek"> Esnek</label>
+          </div>
+
+          <p class="alan-baslik">Daha önce bir freelancer ile çalıştın mı?</p>
+          <div class="secenekler">
+            <label><input type="radio" name="freelancer_deneyimi" value="Evet"> Evet</label>
+            <label><input type="radio" name="freelancer_deneyimi" value="Hayır"> Hayır</label>
+          </div>
+
+          <label for="i-nereden">Onu nereden buldun?</label>
+          <input type="text" id="i-nereden" name="nereden_buldun">
+
+          <label for="i-sorun">Yaşadığın en büyük sorun neydi?</label>
+          <textarea id="i-sorun" name="en_buyuk_sorun" rows="2"></textarea>
+        </fieldset>
+
+        <label class="onay-kutusu">
+          <input type="checkbox" name="kvkk_onay" value="Onaylandı" required>
+          <span><a href="kvkk.html" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum; bilgilerimin Pool hakkında benimle iletişime geçilmesi için kullanılmasını kabul ediyorum.</span>
+        </label>
+
+        <button type="submit" class="buton buton-ana">Başvurumu gönder</button>
+        <p class="form-durum" aria-live="polite"></p>
+      </form>
+
+      <!-- 10. Freelancer / hizmet veren başvuru formu -->
+      <form id="freelancer-formu" class="form" novalidate>
+        <h3>Freelancer / hizmet veren başvurusu</h3>
+        <input type="hidden" name="form_turu" value="freelancer">
+
+        <fieldset>
+          <legend>Kısa başvuru</legend>
+
+          <label for="f-ad">Adın</label>
+          <input type="text" id="f-ad" name="ad" autocomplete="name" required>
+
+          <label for="f-sehir">Şehrin</label>
+          <input type="text" id="f-sehir" name="sehir" autocomplete="address-level2">
+
+          <label for="f-whatsapp">WhatsApp numaran</label>
+          <input type="tel" id="f-whatsapp" name="whatsapp" autocomplete="tel" placeholder="05xx xxx xx xx">
+
+          <label for="f-eposta">E-posta adresin</label>
+          <input type="email" id="f-eposta" name="eposta" autocomplete="email">
+          <p class="alan-ipucu">WhatsApp ya da e-postadan en az birini yaz.</p>
+
+          <p class="alan-baslik">Tasarım alanların (birden fazla seçebilirsin)</p>
+          <div class="secenekler">
+            <label><input type="checkbox" name="alanlar" value="Logo ve kurumsal kimlik"> Logo ve kurumsal kimlik</label>
+            <label><input type="checkbox" name="alanlar" value="Sosyal medya görselleri"> Sosyal medya görselleri</label>
+            <label><input type="checkbox" name="alanlar" value="Web / mobil arayüz"> Web / mobil arayüz</label>
+            <label><input type="checkbox" name="alanlar" value="Sunum tasarımı"> Sunum tasarımı</label>
+            <label><input type="checkbox" name="alanlar" value="Ambalaj / etiket"> Ambalaj / etiket</label>
+            <label><input type="checkbox" name="alanlar" value="İllüstrasyon"> İllüstrasyon</label>
+            <label><input type="checkbox" name="alanlar" value="Video / motion"> Video / motion</label>
+          </div>
+
+          <label for="f-portfolyo">Portfolyo linkin</label>
+          <input type="url" id="f-portfolyo" name="portfolyo" placeholder="Behance, Dribbble, Instagram, kendi siten…" required>
+
+          <p class="alan-baslik">Teklifin kabul edilmezse iade edilen %5 teklif depozitosu sistemini kullanır mıydın?</p>
+          <div class="secenekler">
+            <label><input type="radio" name="depozito_kullanir" value="Evet" required> Evet</label>
+            <label><input type="radio" name="depozito_kullanir" value="Belki"> Belki</label>
+            <label><input type="radio" name="depozito_kullanir" value="Hayır"> Hayır</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>İsteğe bağlı: biraz daha anlat</legend>
+
+          <label for="f-araclar">Kullandığın araçlar</label>
+          <input type="text" id="f-araclar" name="araclar" placeholder="Figma, Illustrator, Photoshop, After Effects…">
+
+          <label for="f-fiyat">Ortalama iş fiyatın</label>
+          <input type="text" id="f-fiyat" name="ortalama_fiyat" placeholder="Örn. logo için 2.500 TL">
+
+          <label for="f-sure">Ortalama teslim süren</label>
+          <input type="text" id="f-sure" name="teslim_suresi" placeholder="Örn. 5 gün">
+
+          <p class="alan-baslik">Haftada kaç iş alabilirsin?</p>
+          <div class="secenekler">
+            <label><input type="radio" name="haftalik_is" value="1"> 1</label>
+            <label><input type="radio" name="haftalik_is" value="2–3"> 2–3</label>
+            <label><input type="radio" name="haftalik_is" value="4–5"> 4–5</label>
+            <label><input type="radio" name="haftalik_is" value="5+"> 5+</label>
+          </div>
+
+          <label for="f-nereden">İşleri şu an nereden buluyorsun?</label>
+          <input type="text" id="f-nereden" name="is_kaynagi">
+
+          <label for="f-ucret">Teklif ya da üyelik ücreti ödüyor musun? Ödüyorsan ne kadar?</label>
+          <input type="text" id="f-ucret" name="teklif_uyelik_ucreti">
+
+          <label for="f-kotu">Hiç ödenmeyen ya da bitmeyen revizyon istenen bir işin oldu mu? Kısaca anlatır mısın?</label>
+          <textarea id="f-kotu" name="kotu_deneyim" rows="2"></textarea>
+
+          <p class="alan-baslik">Kendi müşterine Pool Link ile güvenli ödeme linki gönderir miydin?</p>
+          <div class="secenekler">
+            <label><input type="radio" name="pool_link" value="Evet"> Evet</label>
+            <label><input type="radio" name="pool_link" value="Belki"> Belki</label>
+            <label><input type="radio" name="pool_link" value="Hayır"> Hayır</label>
+          </div>
+        </fieldset>
+
+        <label class="onay-kutusu">
+          <input type="checkbox" name="kvkk_onay" value="Onaylandı" required>
+          <span><a href="kvkk.html" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum; bilgilerimin Pool hakkında benimle iletişime geçilmesi için kullanılmasını kabul ediyorum.</span>
+        </label>
+
+        <button type="submit" class="buton buton-ana">Başvurumu gönder</button>
+        <p class="form-durum" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- 13. Footer -->
+  <footer class="alt-bilgi">
+    <div>
+      <a href="#" class="logo">Pool</a>
+      <p>İşverenlerle freelancer ve hizmet verenleri buluşturan, ödemeyi teslime kadar emanette tutmayı planlayan hizmet pazaryeri.</p>
+      <p class="kucuk-not">Pool kuruluş aşamasındadır. Şu an iş ilanı ve ödeme alınmıyor.</p>
+    </div>
+    <div>
+      <h2>İletişim</h2>
+      <p>[E-posta adresi eklenecek]</p>
+    </div>
+    <div>
+      <h2>Yasal</h2>
+      <ul>
+        <li><a href="kvkk.html">KVKK Aydınlatma Metni</a></li>
+        <li><a href="kullanici-sozlesmesi.html">Kullanıcı Sözleşmesi</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Paylaş</h2>
+      <a class="buton buton-ikincil" id="paylas-whatsapp" href="https://wa.me/?text=Pool%20kuruluyor%3A%20kazanamad%C4%B1%C4%9F%C4%B1n%20teklife%20para%20%C3%B6deme.%20%C4%B0lk%20havuza%20kat%C4%B1l%3A%20" target="_blank" rel="noopener">Bir arkadaşına gönder</a>
+    </div>
+    <p class="telif">© 2026 Pool</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
