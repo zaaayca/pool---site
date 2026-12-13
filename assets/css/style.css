@@ -349,6 +349,15 @@ body { overflow-x: clip; }   /* geniş arka plan yatay kaydırma çubuğu çıka
   box-shadow: var(--golge);
 }
 .kart p { color: var(--yazi-soluk); margin: 0; }
+.kart-ikon {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: var(--buz);
+  color: var(--vurgu);
+  margin-bottom: 18px;
+}
+.kart-ikon svg { width: 22px; height: 22px; }
 
 
 /* ---------- 10. Adımlar (numaralı liste) ---------- */
@@ -419,18 +428,62 @@ body { overflow-x: clip; }   /* geniş arka plan yatay kaydırma çubuğu çıka
 .akis {
   list-style: none;
   padding: 0;
-  margin: 32px 0;
+  margin: 40px 0 20px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 40px;                    /* aradaki boşluğa oklar yerleşir */
 }
-.akis li {
-  background: var(--buz);
+.akis > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--beyaz);
+  border: 1px solid rgba(169, 189, 201, .6);
   border-radius: var(--kose);
-  padding: 24px;
+  padding: 26px;
+  box-shadow: var(--golge);
   color: var(--yazi-soluk);
 }
-.akis strong { display: block; color: var(--gece); font-size: 1.05rem; margin-bottom: 6px; }
+.akis > li p { margin: 0 0 10px; }
+/* Kartlar arasındaki ok */
+.akis > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -34px;
+  width: 28px;
+  height: 28px;
+  transform: translateY(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F7F98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.akis-ikon {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: var(--gece);
+  color: var(--beyaz);
+  margin-bottom: 16px;
+}
+.akis-ikon svg { width: 22px; height: 22px; }
+.akis-adim { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gri-mavi); }
+.akis-tutar { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; color: var(--gece); line-height: 1.1; }
+.akis-tutar span { font-size: .95rem; font-weight: 600; color: var(--gri-mavi); letter-spacing: 0; }
+.akis-dal {
+  margin-top: auto !important;   /* kutunun en altına yasla */
+  margin-bottom: 0 !important;
+  padding: 12px 14px;
+  border-radius: var(--kose-kucuk);
+  background: var(--buz);
+  font-size: .88rem;
+}
+.akis-dal strong { color: var(--gece); }
+.akis-ozet {
+  padding: 16px 22px;
+  border-radius: var(--kose);
+  background: var(--vurgu-acik);
+  color: var(--lacivert);
+  margin: 0 0 48px;
+}
 
 .para-tablosu {
   width: 100%;
@@ -669,6 +722,8 @@ body { overflow-x: clip; }   /* geniş arka plan yatay kaydırma çubuğu çıka
   .yuzen-kart-2 { right: 0; }
   .hero, .bolum { padding: 64px 20px; }
   .akis, .iki-kolon { grid-template-columns: 1fr; }
+  .akis { gap: 36px; }
+  .akis > li:not(:last-child)::after { top: auto; bottom: -32px; right: 50%; transform: translateX(50%) rotate(90deg); }
   #ilk-kullanicilar { padding: 40px 24px; margin: 24px 16px; }
   #basvuru .form { padding: 24px 16px; }
   .form fieldset { padding: 20px; }

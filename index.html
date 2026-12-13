@@ -87,14 +87,17 @@
       <h2>Freelance işlerde iki taraf da kaybedebiliyor</h2>
       <div class="kartlar">
         <article class="kart">
+          <span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.3c-.5-.9-1.4-1.3-2.5-1.3-1.4 0-2.5.8-2.5 1.9s1 1.6 2.5 1.9 2.5.9 2.5 2.1-1.1 2-2.5 2c-1.1 0-2.1-.5-2.6-1.4M12 6.5V8m0 8v1.5"/></svg></span>
           <h3>Geri gelmeyen teklif ücretleri</h3>
           <p>Birçok platformda teklif vermek için para ya da kredi harcıyorsun. İşi alamasan da o para geri gelmiyor.</p>
         </article>
         <article class="kart">
+          <span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
           <h3>Ödenmeyen işler</h3>
           <p>İş teslim ediliyor ama ödeme gecikiyor ya da hiç gelmiyor. İşveren tarafında da tersi oluyor: para peşin gidiyor, iş gelmiyor.</p>
         </article>
         <article class="kart">
+          <span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
           <h3>Bitmeyen değişiklik istekleri</h3>
           <p>Baştan ne konuşulduğu net değilse "bir değişiklik daha" hiç bitmiyor. Kimse neyin söz verildiğini kanıtlayamıyor.</p>
         </article>
@@ -169,10 +172,29 @@
       <p class="bolum-giris">Gizli ücret yok. Pool, iş onaylandığında toplam %10 alır: yarısı işverenden, yarısı freelancer'dan.</p>
 
       <ol class="akis">
-        <li><strong>Teklif:</strong> Freelancer 50 TL depozito yatırır. Teklif kabul edilmezse 50 TL'nin tamamı geri döner.</li>
-        <li><strong>Kabul:</strong> İşveren 1.000 TL + 50 TL hizmet bedeli, toplam 1.050 TL öder. Para emanette bekler.</li>
-        <li><strong>Onay:</strong> Freelancer'a 1.000 TL aktarılır. 50 TL depozito Pool payı olarak kalır; freelancer'ın net kazancı 950 TL olur.</li>
+        <li>
+          <span class="akis-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></span>
+          <p class="akis-adim">1 · Teklif</p>
+          <p class="akis-tutar">50 TL <span>depozito</span></p>
+          <p>Freelancer, teklif tutarının %5'ini depozito olarak yatırır.</p>
+          <p class="akis-dal">Kabul edilmezse ya da 5 gün içinde cevap gelmezse: <strong>50 TL'nin tamamı iade</strong></p>
+        </li>
+        <li>
+          <span class="akis-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <p class="akis-adim">2 · Kabul</p>
+          <p class="akis-tutar">1.050 TL <span>emanette</span></p>
+          <p>İşveren 1.000 TL iş tutarı + 50 TL hizmet bedeli öder. Para kimseye geçmeden bekler.</p>
+          <p class="akis-dal">İş teslim edilmezse: <strong>işverene tam iade</strong></p>
+        </li>
+        <li>
+          <span class="akis-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span>
+          <p class="akis-adim">3 · Onay</p>
+          <p class="akis-tutar">1.000 TL <span>freelancer'a</span></p>
+          <p>İş onaylanınca ödeme aktarılır. Depozito Pool payı olarak kalır.</p>
+          <p class="akis-dal">Freelancer'ın net kazancı: <strong>950 TL</strong></p>
+        </li>
       </ol>
+      <p class="akis-ozet">Pool'un toplam payı: <strong>50 TL</strong> işverenden + <strong>50 TL</strong> freelancer'dan = <strong>100 TL (%10)</strong></p>
 
       <table class="para-tablosu">
         <caption>1.000 TL'lik bir iş örneği</caption>
@@ -214,18 +236,22 @@
       <h2>Herkesi koruyan net kurallar</h2>
       <div class="kartlar">
         <article class="kart">
+          <span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
           <h3>Emanette bekleyen ödeme</h3>
           <p>İşverenin ödemesi iş onaylanana kadar kimseye geçmez. Teslim olmazsa işverene tam iade edilir.</p>
         </article>
         <article class="kart">
+          <span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
           <h3>Önce kontrol, sonra ödeme</h3>
           <p>Ödeme, işveren işi kontrol edip onaylayınca serbest kalır. Dosya teslim edilen işlerde önce filigranlı önizleme gelir, final dosyalar onaydan sonra açılır. Ders ve hizmet işlerinde teslim kanıtı paylaşılır.</p>
         </article>
         <article class="kart">
+          <span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span>
           <h3>Açık itiraz süreci</h3>
           <p>İşverenin onay ya da itiraz için 48 saati var. Anlaşmazlıkta tek ölçü, kabul edilen teklifteki şartlardır: kapsam, teslim edilecekler, süre ve değişiklik hakkı.</p>
         </article>
         <article class="kart">
+          <span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
           <h3>Büyük işlere iki aşama</h3>
           <p>2.000 TL üstü işler ilk aşamada %40, son teslimde %60 olarak ödenir. İki taraf da riski bölmüş olur.</p>
         </article>
