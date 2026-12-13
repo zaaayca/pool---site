@@ -776,6 +776,32 @@ body { overflow-x: clip; }   /* geniş arka plan yatay kaydırma çubuğu çıka
 .onay-kutusu input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--gece); flex: none; }
 
 .form-durum { margin: 16px 0 0; font-weight: 600; }
+.form-durum.hata { color: #B42318; }
+
+/* Hata gösterimi */
+.form .hatali,
+.form input.hatali,
+.form textarea.hatali,
+.form select.hatali { border-color: #D92D20 !important; }
+.secenekler.hatali label { border-color: #F04438; }
+.onay-kutusu.hatali { color: #B42318; }
+.alan-hata { color: #B42318; font-size: .85rem; font-weight: 600; margin: 6px 0 0; }
+
+/* Bot tuzağı alanı: ekranda görünmez */
+.gizli-alan { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Gönderim sonrası teşekkür ekranı */
+.form-tesekkur { text-align: center; padding: 48px 16px; outline: none; }
+.form-tesekkur h3 { font-size: 1.8rem; }
+.form-tesekkur p { color: var(--yazi-soluk); max-width: 480px; margin: 0 auto 24px; }
+.form-tesekkur::before {
+  content: "";
+  display: block;
+  width: 64px; height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--gece) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/40px no-repeat;
+}
 
 
 /* ---------- 18. Alt bilgi (footer) ---------- */

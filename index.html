@@ -446,6 +446,10 @@
       <form id="isveren-formu" class="form" novalidate>
         <h3>İşveren başvurusu</h3>
         <input type="hidden" name="form_turu" value="isveren">
+        <!-- Bot tuzağı: gerçek kişiler bu alanı görmez -->
+        <div class="gizli-alan" aria-hidden="true">
+          <label>Bu alanı boş bırak <input type="text" name="web_sitesi" tabindex="-1" autocomplete="off"></label>
+        </div>
 
         <fieldset>
           <legend>Kısa başvuru</legend>
@@ -544,6 +548,10 @@
       <form id="freelancer-formu" class="form" novalidate>
         <h3>Freelancer / hizmet veren başvurusu</h3>
         <input type="hidden" name="form_turu" value="freelancer">
+        <!-- Bot tuzağı: gerçek kişiler bu alanı görmez -->
+        <div class="gizli-alan" aria-hidden="true">
+          <label>Bu alanı boş bırak <input type="text" name="web_sitesi" tabindex="-1" autocomplete="off"></label>
+        </div>
 
         <fieldset>
           <legend>Kısa başvuru</legend>

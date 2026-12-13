@@ -1,6 +1,14 @@
 // Pool – küçük etkileşimler
 // JavaScript kapalı olsa bile site çalışır: sekmelerin ikisi de alt alta görünür.
 
+/* ==========================================================
+   AYAR: Google Apps Script web uygulamasının adresi
+   (Dağıt → Web uygulaması → ".../exec" ile biten adres)
+   Boş bırakılırsa formlar "test modunda" çalışır, hiçbir yere gönderilmez.
+   ========================================================== */
+var FORM_ADRESI = "";
+
+
 /* ---------- Sekmeler ("Nasıl çalışır" bölümü) ---------- */
 document.querySelectorAll('[role="tablist"]').forEach(function (liste) {
   var sekmeler = Array.from(liste.querySelectorAll('[role="tab"]'));
@@ -30,4 +38,122 @@ document.querySelectorAll('[role="tablist"]').forEach(function (liste) {
 
   // Başlangıç: seçili sekmeyi göster, diğerini gizle
   sec(sekmeler.find(function (s) { return s.getAttribute('aria-selected') === 'true'; }) || sekmeler[0]);
+});
+
+
+/* ---------- Başvuru formları ---------- */
+document.querySelectorAll('form.form').forEach(function (form) {
+  var durum = form.querySelector('.form-durum');
+  var buton = form.querySelector('button[type="submit"]');
+
+  // Bir alanın altına kırmızı hata mesajı ekler
+  function hataGoster(alan, mesaj) {
+    var hedef = alan.closest('.secenekler') || alan.closest('.onay-kutusu') || alan;
+    alan.setAttribute('aria-invalid', 'true');
+    hedef.classList.add('hatali');
+    var p = document.createElement('p');
+    p.className = 'alan-hata';
+    p.textContent = mesaj;
+    hedef.insertAdjacentElement('afterend', p);
+  }
+
+  function hatalariTemizle() {
+    form.querySelectorAll('.alan-hata').forEach(function (p) { p.remove(); });
+    form.querySelectorAll('.hatali').forEach(function (el) { el.classList.remove('hatali'); });
+    form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    durum.textContent = '';
+    durum.className = 'form-durum';
+  }
+
+  // Formu kontrol eder; hatalı ilk alanı döndürür (hata yoksa null)
+  function kontrolEt() {
+    var ilkHata = null;
+    function hata(alan, mesaj) { hataGoster(alan, mesaj); ilkHata = ilkHata || alan; }
+
+    // Zorunlu yazı alanları ve seçim listeleri
+    form.querySelectorAll('input[required]:not([type="radio"]):not([type="checkbox"]), textarea[required], select[required]').forEach(function (alan) {
+      if (!alan.value.trim()) hata(alan, alan.tagName === 'SELECT' ? 'Lütfen bir seçenek seç.' : 'Bu alanı doldurman gerekiyor.');
+    });
+
+    // Zorunlu tek seçimli sorular (radio)
+    var bakilan = {};
+    form.querySelectorAll('input[type="radio"][required]').forEach(function (alan) {
+      if (bakilan[alan.name]) return;
+      bakilan[alan.name] = true;
+      if (!form.querySelector('input[name="' + alan.name + '"]:checked')) hata(alan, 'Lütfen bir seçenek seç.');
+    });
+
+    // Freelancer formu: en az bir hizmet alanı
+    var alanlar = form.querySelectorAll('input[name="alanlar"]');
+    if (alanlar.length && !form.querySelector('input[name="alanlar"]:checked')) hata(alanlar[0], 'En az bir alan seç.');
+
+    // İletişim: WhatsApp ya da e-postadan en az biri
+    var whatsapp = form.querySelector('input[name="whatsapp"]');
+    var eposta = form.querySelector('input[name="eposta"]');
+    var tel = whatsapp.value.replace(/\D/g, '');
+    if (!tel && !eposta.value.trim()) {
+      hata(eposta, 'WhatsApp numaranı ya da e-posta adresini yaz.');
+    } else {
+      if (tel && tel.length < 10) hata(whatsapp, 'Numara eksik görünüyor.');
+      if (eposta.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta.value.trim())) hata(eposta, 'E-posta adresi doğru görünmüyor.');
+    }
+
+    // KVKK onayı
+    var kvkk = form.querySelector('input[name="kvkk_onay"]');
+    if (!kvkk.checked) hata(kvkk, 'Devam etmek için onay kutusunu işaretlemelisin.');
+
+    return ilkHata;
+  }
+
+  function basarili() {
+    form.innerHTML =
+      '<div class="form-tesekkur" tabindex="-1">' +
+        '<h3>Teşekkürler, başvurunu aldık!</h3>' +
+        '<p>Başvuruları tek tek okuyoruz. Pool açıldığında ilk haberdar olanlardan biri olacaksın.</p>' +
+        '<a class="buton buton-ikincil" href="https://wa.me/?text=' +
+          encodeURIComponent('Pool kuruluyor: kazanamadığın teklife para ödeme. İlk havuza katıl: ' + location.href.split('#')[0]) +
+          '" target="_blank" rel="noopener">Bir arkadaşına da gönder</a>' +
+      '</div>';
+    form.querySelector('.form-tesekkur').focus();
+  }
+
+  form.addEventListener('submit', function (olay) {
+    olay.preventDefault();
+    hatalariTemizle();
+
+    var ilkHata = kontrolEt();
+    if (ilkHata) {
+      durum.textContent = 'Birkaç alanı kontrol etmen gerekiyor.';
+      durum.classList.add('hata');
+      ilkHata.focus();
+      return;
+    }
+
+    var veri = new URLSearchParams(new FormData(form));
+
+    // Adres girilmemişse: test modu
+    if (!FORM_ADRESI) {
+      console.log('Test modu – gönderilecek veri:', Object.fromEntries(veri));
+      durum.textContent = 'Test modu: form henüz Google Sheets\'e bağlı değil, hiçbir yere gönderilmedi.';
+      durum.classList.add('hata');
+      return;
+    }
+
+    buton.disabled = true;
+    buton.textContent = 'Gönderiliyor…';
+
+    fetch(FORM_ADRESI, { method: 'POST', body: veri })
+      .then(function (cevap) { return cevap.json(); })
+      .then(function (sonuc) {
+        if (sonuc.durum === 'tamam') basarili();
+        else throw new Error(sonuc.mesaj || 'Bilinmeyen hata');
+      })
+      .catch(function (hata) {
+        console.error('Form gönderilemedi:', hata);
+        buton.disabled = false;
+        buton.textContent = 'Başvurumu gönder';
+        durum.textContent = 'Bir sorun oldu, başvurun gönderilemedi. Lütfen biraz sonra tekrar dene.';
+        durum.classList.add('hata');
+      });
+  });
 });
