@@ -13,8 +13,10 @@ pool - site/
 ├── kullanici-sozlesmesi.html   Kullanıcı Sözleşmesi (yer tutucu)
 ├── assets/
 │   ├── css/style.css           görünüm (renkler, yazı, düzen)
-│   ├── js/main.js              küçük etkileşimler (sekmeler, SSS, formlar)
+│   ├── js/main.js              küçük etkileşimler (sekmeler, formlar) + form adresi
+│   ├── img/                    sekme ikonu ve paylaşım görseli
 │   └── fonts/                  sitenin içine gömülü yazı tipi
+├── google-apps-script/Kod.gs   Google tablosuna yapıştırılan form alıcısı
 └── referanslar/                tasarım ilham görselleri (yayına çıkmaz)
 ```
 

@@ -41,6 +41,15 @@ document.querySelectorAll('[role="tablist"]').forEach(function (liste) {
 });
 
 
+/* ---------- "Bir arkadaşına gönder" butonu ---------- */
+// WhatsApp mesajına sitenin o anki adresini ekler (yayınlandığında gerçek adres olur)
+var paylas = document.getElementById('paylas-whatsapp');
+if (paylas) {
+  paylas.href = 'https://wa.me/?text=' + encodeURIComponent(
+    'Pool kuruluyor: kazanamadığın teklife para ödeme. İlk havuza katıl: ' + location.href.split('#')[0]);
+}
+
+
 /* ---------- Başvuru formları ---------- */
 document.querySelectorAll('form.form').forEach(function (form) {
   var durum = form.querySelector('.form-durum');
