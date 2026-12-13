@@ -6,7 +6,7 @@
    (Dağıt → Web uygulaması → ".../exec" ile biten adres)
    Boş bırakılırsa formlar "test modunda" çalışır, hiçbir yere gönderilmez.
    ========================================================== */
-var FORM_ADRESI = "";
+var FORM_ADRESI = "https://script.google.com/macros/s/AKfycbxfTbEwcsOzOoTUFKr5tDQMm8jNZXwtxkh-Up8xeWC8jfyAaSqI2GmQMZ1OH5gbHdaw/exec";
 
 
 /* ---------- Sekmeler ("Nasıl çalışır" bölümü) ---------- */
