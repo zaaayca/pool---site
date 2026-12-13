@@ -263,24 +263,50 @@
       <p class="etiket">Pool Link</p>
       <h2>Kendi müşterin için de güvenli ödeme linki</h2>
       <p class="bolum-giris">Müşteriyi Pool dışında mı buldun? Sorun değil. Pool Link ile ona bir ödeme linki gönderirsin; aynı emanet ve onay kuralları senin işin için de çalışır.</p>
-      <ol class="adimlar">
-        <li>
-          <h3>İşi ve tutarı yaz</h3>
-          <p>Kapsamı, neyi teslim edeceğini, süreyi ve varsa değişiklik hakkını belirle.</p>
-        </li>
-        <li>
-          <h3>Linki müşterine gönder</h3>
-          <p>WhatsApp'tan, e-postayla, nereden istersen.</p>
-        </li>
-        <li>
-          <h3>Müşteri öder, para bekler</h3>
-          <p>Ödeme teslime kadar emanette durur; ikiniz de içiniz rahat çalışırsınız.</p>
-        </li>
-        <li>
-          <h3>Onayla ödemen gelsin</h3>
-          <p>Müşterin onaylayınca ödeme sana aktarılır.</p>
-        </li>
-      </ol>
+      <div class="link-hub">
+        <ol class="link-adimlar">
+          <li class="link-adim link-adim-1">
+            <span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+            <h3>1. İşi ve tutarı yaz</h3>
+            <p>Kapsamı, neyi teslim edeceğini, süreyi ve varsa değişiklik hakkını belirle.</p>
+          </li>
+          <li class="link-adim link-adim-2">
+            <span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+            <h3>2. Linki müşterine gönder</h3>
+            <p>WhatsApp'tan, e-postayla, nereden istersen.</p>
+          </li>
+          <li class="link-adim link-adim-3">
+            <span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <h3>3. Müşteri öder, para bekler</h3>
+            <p>Ödeme teslime kadar emanette durur; ikiniz de içiniz rahat çalışırsınız.</p>
+          </li>
+          <li class="link-adim link-adim-4">
+            <span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span>
+            <h3>4. Onayla, ödemen gelsin</h3>
+            <p>Müşterin onaylayınca ödeme sana aktarılır.</p>
+          </li>
+        </ol>
+
+        <!-- Örnek ödeme linki ekranı (görsel amaçlı) -->
+        <div class="link-kart" role="img" aria-label="Örnek Pool Link ödeme ekranı: İngilizce konuşma dersi, 6 saat, 1.800 TL, emanete öde.">
+          <div aria-hidden="true">
+            <div class="link-kart-ust">
+              <span class="link-kart-ikon"><span class="link-mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span></span>
+              <span>Pool Link</span>
+              <span class="ekran-rozet">Örnek</span>
+            </div>
+            <p class="ekran-kucuk">Ödeme isteği</p>
+            <p class="link-kart-is">İngilizce konuşma dersi · 6 saat</p>
+            <p class="link-kart-tutar">1.800 TL</p>
+            <ul class="link-kart-sartlar">
+              <li><span>Teslim</span><span>6 ders + ders özetleri</span></li>
+              <li><span>Süre</span><span>3 hafta</span></li>
+              <li><span>Ödeme</span><span>Onaya kadar emanette</span></li>
+            </ul>
+            <span class="link-kart-buton">Emanete öde</span>
+          </div>
+        </div>
+      </div>
       <p class="kucuk-not">Pool Link'in ücret ve koşullarını ilk kullanıcılarla konuşarak netleştiriyoruz.</p>
     </section>
 
@@ -290,14 +316,14 @@
       <h2>Her türlü freelance iş ve hizmet</h2>
       <p class="bolum-giris">Pool tek bir alana özel değil. Bilgini, becerini ya da emeğini satan herkes için. Birkaç örnek:</p>
       <ul class="kategori-listesi">
-        <li><h3>Özel ders ve eğitim</h3><p>Okul dersleri, dil, müzik, sınav hazırlığı, koçluk.</p></li>
-        <li><h3>Tasarım ve görsel</h3><p>Logo, sosyal medya görselleri, sunum, illüstrasyon.</p></li>
-        <li><h3>Yazılım ve web</h3><p>Site, uygulama, otomasyon, teknik destek.</p></li>
-        <li><h3>Yazı, içerik ve çeviri</h3><p>Metin yazarlığı, blog, çeviri, redaksiyon.</p></li>
-        <li><h3>Video, fotoğraf ve ses</h3><p>Montaj, animasyon, fotoğraf düzenleme, seslendirme.</p></li>
-        <li><h3>Dijital pazarlama</h3><p>Sosyal medya yönetimi, reklam, SEO.</p></li>
-        <li><h3>Danışmanlık ve destek</h3><p>İş geliştirme, araştırma, sanal asistanlık.</p></li>
-        <li><h3>Ve daha fazlası</h3><p>Alanın listede yoksa da başvur. Havuzu birlikte genişletiyoruz.</p></li>
+        <li><span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3>Özel ders ve eğitim</h3><p>Okul dersleri, dil, müzik, sınav hazırlığı, koçluk.</p></li>
+        <li><span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><h3>Tasarım ve görsel</h3><p>Logo, sosyal medya görselleri, sunum, illüstrasyon.</p></li>
+        <li><span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg></span><h3>Yazılım ve web</h3><p>Site, uygulama, otomasyon, teknik destek.</p></li>
+        <li><span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><h3>Yazı, içerik ve çeviri</h3><p>Metin yazarlığı, blog, çeviri, redaksiyon.</p></li>
+        <li><span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4z"/></svg></span><h3>Video, fotoğraf ve ses</h3><p>Montaj, animasyon, fotoğraf düzenleme, seslendirme.</p></li>
+        <li><span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg></span><h3>Dijital pazarlama</h3><p>Sosyal medya yönetimi, reklam, SEO.</p></li>
+        <li><span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Danışmanlık ve destek</h3><p>İş geliştirme, araştırma, sanal asistanlık.</p></li>
+        <li><span class="kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><h3>Ve daha fazlası</h3><p>Alanın listede yoksa da başvur. Havuzu birlikte genişletiyoruz.</p></li>
       </ul>
     </section>
 
@@ -344,9 +370,12 @@
     </section>
 
     <!-- 11. SSS -->
-    <section id="sss" class="bolum">
-      <p class="etiket">SSS</p>
-      <h2>Sık sorulan sorular</h2>
+    <section id="sss" class="bolum sss-duzen">
+      <div class="sss-baslik">
+        <p class="etiket">SSS</p>
+        <h2>Sık sorulan sorular</h2>
+        <p class="bolum-giris">Aklına takılan başka bir şey varsa başvuru formuna yazabilirsin; hepsini okuyoruz.</p>
+      </div>
       <div class="sss-listesi">
         <details>
           <summary>Pool şu an çalışıyor mu?</summary>
