@@ -6,3 +6,6 @@ referanslar/
 Thumbs.db
 desktop.ini
 .vscode/
+
+# Claude sohbetinde gönderilen ekran görüntüleri (siteyle ilgisi yok)
+Claude outputs/
