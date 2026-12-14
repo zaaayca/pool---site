@@ -849,6 +849,16 @@ body { overflow-x: clip; }   /* geniş arka plan yatay kaydırma çubuğu çıka
 .yer-tutucu strong { color: var(--gece); }
 
 
+/* Yasal metin */
+.yasal-metin { margin-top: 24px; }
+.yasal-metin h2 { font-size: 1.3rem; margin: 40px 0 12px; }
+.yasal-metin p, .yasal-metin li { color: var(--yazi-soluk); }
+.yasal-metin ul { padding-left: 22px; margin: 0 0 1em; display: grid; gap: 6px; }
+.yasal-metin strong { color: var(--gece); }
+/* Henüz doldurulmamış bilgi: sarı ile işaretli, yayından önce doldurulmalı */
+.doldurulacak { background: #FFF3C4; color: #7A4F01; padding: 1px 6px; border-radius: 6px; font-weight: 600; }
+
+
 /* ---------- 19. Dar ekranlar (tablet ve telefon için temel uyum) ---------- */
 @media (max-width: 1080px) and (min-width: 861px) {
   .link-hub { grid-template-columns: 1fr 1fr; grid-template-areas: "kart kart" "a1 a3" "a2 a4"; }
