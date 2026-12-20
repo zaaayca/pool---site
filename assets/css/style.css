@@ -855,6 +855,12 @@ body { overflow-x: clip; }   /* geniş arka plan yatay kaydırma çubuğu çıka
 .yasal-metin p, .yasal-metin li { color: var(--yazi-soluk); }
 .yasal-metin ul { padding-left: 22px; margin: 0 0 1em; display: grid; gap: 6px; }
 .yasal-metin strong { color: var(--gece); }
+/* KVKK sayfasının başındaki sade özet */
+.kisaca { background: var(--buz); border-radius: var(--kose); padding: 24px 28px; margin: 8px 0 32px; }
+.kisaca h2 { margin: 0 0 10px !important; }
+.kisaca ul { margin: 0; }
+.kisaca li { color: var(--gece); }
+
 /* Henüz doldurulmamış bilgi: sarı ile işaretli, yayından önce doldurulmalı */
 .doldurulacak { background: #FFF3C4; color: #7A4F01; padding: 1px 6px; border-radius: 6px; font-weight: 600; }
 
