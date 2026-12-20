@@ -28,3 +28,15 @@ pool - site/
 
 Saf HTML + CSS + biraz JavaScript. Sunucu ve veritabanı yok.
 Form yanıtları Google Sheets'e (Google Apps Script ile) gönderilir.
+
+## Siteyi güncellemek (GitHub Desktop ile)
+
+1. Dosyalarda değişiklik yap (ya da Claude'a yaptır) ve kaydet.
+2. GitHub Desktop'u aç: değişen dosyalar solda listelenir.
+3. Sol alttaki **Summary** kutusuna kısa bir not yaz (örn. "SSS güncellendi") ve **Commit to main**'e bas.
+4. Üstteki **Push origin** butonuna bas. Site 1–2 dakika içinde güncellenir.
+
+## Yayından önce doldurulacaklar
+
+- `kvkk.html`: sarı ile işaretli `[AD SOYAD]` ve `[E-POSTA ADRESİ]`
+- `index.html` başındaki `SITE_ADRESI` (paylaşım önizlemesi için sitenin gerçek adresi)
