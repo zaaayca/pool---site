@@ -92,6 +92,18 @@ var hareketAzalt = window.matchMedia('(prefers-reduced-motion: reduce)');
   baslat();
 })();
 
+// Tanıtım videosu: hareketi azaltmak isteyenlerde kendiliğinden oynamasın, kontroller görünsün
+(function () {
+  var video = document.querySelector('.video-kutu video');
+  if (!video) return;
+  function ayarla() {
+    if (hareketAzalt.matches) { video.pause(); video.controls = true; }
+    else { video.controls = false; var oyna = video.play(); if (oyna && oyna.catch) oyna.catch(function () { video.controls = true; }); }
+  }
+  if (hareketAzalt.addEventListener) hareketAzalt.addEventListener('change', ayarla);
+  ayarla();
+})();
+
 // Para akışı kartları: ekrana gelince sırayla belirsin
 (function () {
   var akis = document.querySelector('.akis');
