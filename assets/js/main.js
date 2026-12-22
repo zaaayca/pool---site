@@ -41,6 +41,72 @@ document.querySelectorAll('[role="tablist"]').forEach(function (liste) {
 });
 
 
+/* ---------- Hero ve form butonları: doğru başvuru formunu aç ---------- */
+document.querySelectorAll('[data-form-sec]').forEach(function (link) {
+  link.addEventListener('click', function () {
+    var sekme = document.getElementById(link.getAttribute('data-form-sec'));
+    if (sekme) sekme.click();
+  });
+});
+
+
+/* ---------- Hareket (azaltılmış hareket isteyenlerde kapalı) ---------- */
+var hareketAzalt = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Örnek Pool ekranı: adımlar kendiliğinden ilerler
+(function () {
+  var ekran = document.querySelector('.ekran');
+  if (!ekran) return;
+  var maddeler = ekran.querySelectorAll('.ekran-durum li');
+  var etiket = ekran.querySelector('[data-ekran="etiket"]');
+  var para = ekran.querySelector('[data-ekran="para"]');
+  var aciklama = ekran.querySelector('[data-ekran="aciklama"]');
+  var asamalar = [
+    null,
+    { etiket: 'Ödeme yapılıyor', para: '1.050 TL', aciklama: 'İşveren ödemeyi emanete bırakıyor' },
+    { etiket: 'Emanette bekliyor', para: '1.050 TL', aciklama: 'İş bitene kadar kimseye geçmez' },
+    { etiket: 'Teslim edildi', para: '1.050 TL', aciklama: 'İşveren kontrol ediyor' },
+    { etiket: 'Aktarıldı ✓', para: '1.000 TL', aciklama: 'Ödeme hizmet verene geçti' }
+  ];
+  var sira = 2, zamanlayici = null;
+
+  function goster(k) {
+    maddeler.forEach(function (li, i) {
+      li.className = i < k ? 'tamam' : (i === k ? 'simdi' : '');
+    });
+    etiket.textContent = asamalar[k].etiket;
+    para.textContent = asamalar[k].para;
+    aciklama.textContent = asamalar[k].aciklama;
+  }
+  function ilerle() {
+    sira = sira >= 4 ? 1 : sira + 1;
+    goster(sira);
+    zamanlayici = setTimeout(ilerle, sira === 4 ? 3200 : 1800);
+  }
+  function baslat() {
+    clearTimeout(zamanlayici);
+    if (hareketAzalt.matches) { sira = 2; goster(2); return; }
+    zamanlayici = setTimeout(ilerle, 1800);
+  }
+  if (hareketAzalt.addEventListener) hareketAzalt.addEventListener('change', baslat);
+  baslat();
+})();
+
+// Para akışı kartları: ekrana gelince sırayla belirsin
+(function () {
+  var akis = document.querySelector('.akis');
+  if (!akis || hareketAzalt.matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('hareketli');
+  var gozcu = new IntersectionObserver(function (girdiler) {
+    if (girdiler[0].isIntersecting) { akis.classList.add('gorundu'); gozcu.disconnect(); }
+  }, { threshold: 0.3 });
+  gozcu.observe(akis);
+  if (hareketAzalt.addEventListener) hareketAzalt.addEventListener('change', function () {
+    if (hareketAzalt.matches) akis.classList.add('gorundu');
+  });
+})();
+
+
 /* ---------- "Bir arkadaşına gönder" butonu ---------- */
 // WhatsApp mesajına sitenin o anki adresini ekler (yayınlandığında gerçek adres olur)
 var paylas = document.getElementById('paylas-whatsapp');

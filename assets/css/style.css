@@ -865,6 +865,72 @@ body { overflow-x: clip; }   /* geniş arka plan yatay kaydırma çubuğu çıka
 .doldurulacak { background: #FFF3C4; color: #7A4F01; padding: 1px 6px; border-radius: 6px; font-weight: 600; }
 
 
+/* ---------- 18c. Sade ana sayfa ---------- */
+.hero-alt strong { color: var(--gece); font-weight: 700; }
+
+/* 3 adımda Pool */
+.uc-adim {
+  list-style: none; padding: 0; margin: 40px 0 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+}
+.uc-adim li {
+  background: var(--beyaz);
+  border: 1px solid rgba(169, 189, 201, .5);
+  border-radius: var(--kose);
+  padding: 32px 28px;
+  box-shadow: var(--golge);
+}
+.uc-adim .kart-ikon { width: 56px; height: 56px; border-radius: 16px; background: var(--gece); color: var(--beyaz); }
+.uc-adim .kart-ikon svg { width: 26px; height: 26px; }
+.uc-adim h3 { font-size: 1.35rem; }
+.uc-adim p { margin: 0; color: var(--yazi-soluk); }
+.uc-adim-not { margin-top: 20px; }
+
+/* Pool Link şeridi ve alan etiketleri */
+.bolum-sik { padding-top: 32px; padding-bottom: 32px; display: grid; gap: 56px; }
+.link-serit {
+  display: flex; gap: 20px; align-items: flex-start;
+  background: var(--buz); border-radius: var(--kose-buyuk); padding: 32px;
+}
+.link-serit .kart-ikon { flex: none; margin: 0; background: var(--beyaz); }
+.link-serit h2, .alanlar h2 { font-size: 1.5rem; margin-bottom: .4em; }
+.link-serit p { margin: 0; color: var(--yazi-soluk); }
+.alan-etiketleri { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.alan-etiketleri li {
+  padding: 10px 18px; border-radius: 999px;
+  border: 1.5px solid var(--sis); font-weight: 600; font-size: .95rem;
+}
+.alan-etiketleri .alan-diger { border-style: dashed; color: var(--yazi-sessiz); }
+
+/* Kuruluş bandındaki kısa kurucu notu */
+.kurucu-kisa { margin: 28px 0 20px; padding: 0; max-width: 720px; }
+.kurucu-kisa p { font-size: 1.25rem; line-height: 1.5; color: var(--beyaz); margin: 0 0 8px; }
+.kurucu-kisa footer { color: var(--sis); font-weight: 600; font-size: .95rem; }
+.kurucu-kisa footer::before { content: "— "; }
+#ilk-kullanicilar .bolum-giris strong { color: var(--beyaz); }
+
+/* Başvuru: form seçici ve açılır isteğe bağlı sorular */
+.form-secici { margin-top: 8px; }
+.form[hidden] { display: none; }
+.istege-bagli { margin: 0 0 24px; background: var(--beyaz); border-radius: var(--kose); }
+.istege-bagli summary {
+  cursor: pointer; list-style: none; padding: 20px 28px;
+  font-weight: 700; position: relative;
+}
+.istege-bagli summary::-webkit-details-marker { display: none; }
+.istege-bagli summary span { font-weight: 500; color: var(--yazi-sessiz); }
+.istege-bagli summary::after { content: "+"; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--yazi-sessiz); }
+.istege-bagli[open] summary::after { content: "–"; }
+.istege-bagli fieldset { margin: 0; padding-top: 0; }
+
+/* Hareket: yalnızca JavaScript çalışıyorsa ve kullanıcı azaltılmış hareket istemiyorsa */
+.ekran-durum li, .ekran-durum li::before, .ekran-tutar p { transition: color .3s ease, background-color .3s ease, border-color .3s ease, opacity .3s ease; }
+.hareketli .akis > li { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+.hareketli .akis > li:nth-child(2) { transition-delay: .2s; }
+.hareketli .akis > li:nth-child(3) { transition-delay: .4s; }
+.hareketli .akis.gorundu > li { opacity: 1; transform: none; }
+
+
 /* ---------- 19. Dar ekranlar (tablet ve telefon için temel uyum) ---------- */
 @media (max-width: 1080px) and (min-width: 861px) {
   .link-hub { grid-template-columns: 1fr 1fr; grid-template-areas: "kart kart" "a1 a3" "a2 a4"; }
@@ -881,6 +947,8 @@ body { overflow-x: clip; }   /* geniş arka plan yatay kaydırma çubuğu çıka
   .hero, .bolum { padding: 64px 20px; }
   .akis, .iki-kolon { grid-template-columns: 1fr; }
   .akis { gap: 36px; }
+  .uc-adim { grid-template-columns: 1fr; }
+  .link-serit { flex-direction: column; padding: 24px; }
   .link-hub {
     grid-template-columns: 1fr;
     grid-template-areas: "kart" "a1" "a2" "a3" "a4";
