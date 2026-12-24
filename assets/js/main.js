@@ -92,16 +92,32 @@ var hareketAzalt = window.matchMedia('(prefers-reduced-motion: reduce)');
   baslat();
 })();
 
-// Tanıtım videosu: hareketi azaltmak isteyenlerde kendiliğinden oynamasın, kontroller görünsün
+// Tanıtım videosu: kullanıcı videonun olduğu yere gelince baştan başlasın,
+// ekrandan çıkınca dursun. "Hareketi azalt" açıksa kendiliğinden oynamaz.
 (function () {
   var video = document.querySelector('.video-kutu video');
   if (!video) return;
-  function ayarla() {
-    if (hareketAzalt.matches) { video.pause(); video.controls = true; }
-    else { video.controls = false; var oyna = video.play(); if (oyna && oyna.catch) oyna.catch(function () { video.controls = true; }); }
+  var ilkKez = true, kullaniciDurdurdu = false;
+
+  // Kullanıcı kendisi durdurursa, sayfayı kaydırınca tekrar başlatmayalım
+  video.addEventListener('pause', function () { if (video.dataset.otomatik !== '1') kullaniciDurdurdu = true; video.dataset.otomatik = ''; });
+  video.addEventListener('play', function () { kullaniciDurdurdu = false; });
+
+  function oynat() {
+    if (hareketAzalt.matches || kullaniciDurdurdu) return;
+    if (ilkKez) { video.currentTime = 0; ilkKez = false; }
+    var p = video.play(); if (p && p.catch) p.catch(function () {});
   }
-  if (hareketAzalt.addEventListener) hareketAzalt.addEventListener('change', ayarla);
-  ayarla();
+  function durdur() {
+    if (!video.paused) { video.dataset.otomatik = '1'; video.pause(); }
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (girdiler) {
+      if (girdiler[0].isIntersecting) oynat(); else durdur();
+    }, { threshold: 0.6 }).observe(video);
+  }
+  if (hareketAzalt.addEventListener) hareketAzalt.addEventListener('change', function () { if (hareketAzalt.matches) durdur(); });
 })();
 
 // Para akışı kartları: ekrana gelince sırayla belirsin
