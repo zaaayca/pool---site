@@ -118,6 +118,31 @@ var hareketAzalt = window.matchMedia('(prefers-reduced-motion: reduce)');
     }, { threshold: 0.6 }).observe(video);
   }
   if (hareketAzalt.addEventListener) hareketAzalt.addEventListener('change', function () { if (hareketAzalt.matches) durdur(); });
+
+  // Sesi aç / kapat: video sessiz başlar (tarayıcılar sesli başlatmaya izin vermez).
+  // Ses ilk kez açılınca anlatım baştan duyulsun diye video başa döner.
+  var sesDugme = document.querySelector('.ses-dugme');
+  var sesIlkKez = true;
+  function sesDugmesiniGuncelle() {
+    if (!sesDugme) return;
+    var acik = !video.muted;
+    sesDugme.textContent = acik ? '🔇 Sesi kapat' : '🔊 Sesi aç';
+    sesDugme.setAttribute('aria-pressed', acik ? 'true' : 'false');
+  }
+  if (sesDugme) {
+    sesDugme.addEventListener('click', function () {
+      if (video.muted) {
+        video.muted = false;
+        if (sesIlkKez) { video.currentTime = 0; sesIlkKez = false; }
+        kullaniciDurdurdu = false;
+        var p = video.play(); if (p && p.catch) p.catch(function () {});
+      } else {
+        video.muted = true;
+      }
+      sesDugmesiniGuncelle();
+    });
+  }
+  video.addEventListener('volumechange', sesDugmesiniGuncelle);
 })();
 
 // Para akışı kartları: ekrana gelince sırayla belirsin
