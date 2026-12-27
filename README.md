@@ -38,5 +38,4 @@ Form yanıtları Google Sheets'e (Google Apps Script ile) gönderilir.
 
 ## Yayından önce doldurulacaklar
 
-- `kvkk.html`: sarı ile işaretli `[AD SOYAD]` ve `[E-POSTA ADRESİ]`
-- `index.html` başındaki `SITE_ADRESI` (paylaşım önizlemesi için sitenin gerçek adresi)
+- `kvkk.html`: sarı ile işaretli `[AD SOYAD]`
