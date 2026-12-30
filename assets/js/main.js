@@ -165,7 +165,7 @@ var hareketAzalt = window.matchMedia('(prefers-reduced-motion: reduce)');
 var paylas = document.getElementById('paylas-whatsapp');
 if (paylas) {
   paylas.href = 'https://wa.me/?text=' + encodeURIComponent(
-    'Pool kuruluyor: kazanamadığın teklife para ödeme. İlk havuza katıl: ' + location.href.split('#')[0]);
+    'PoolLance kuruluyor: kazanamadığın teklife para ödeme. İlk havuza katıl: ' + location.href.split('#')[0]);
 }
 
 
@@ -237,9 +237,9 @@ document.querySelectorAll('form.form').forEach(function (form) {
     form.innerHTML =
       '<div class="form-tesekkur" tabindex="-1">' +
         '<h3>Teşekkürler, başvurunu aldık!</h3>' +
-        '<p>Başvuruları tek tek okuyoruz. Pool açıldığında ilk haberdar olanlardan biri olacaksın.</p>' +
+        '<p>Başvuruları tek tek okuyoruz. PoolLance açıldığında ilk haberdar olanlardan biri olacaksın.</p>' +
         '<a class="buton buton-ikincil" href="https://wa.me/?text=' +
-          encodeURIComponent('Pool kuruluyor: kazanamadığın teklife para ödeme. İlk havuza katıl: ' + location.href.split('#')[0]) +
+          encodeURIComponent('PoolLance kuruluyor: kazanamadığın teklife para ödeme. İlk havuza katıl: ' + location.href.split('#')[0]) +
           '" target="_blank" rel="noopener">Bir arkadaşına da gönder</a>' +
       '</div>';
     form.querySelector('.form-tesekkur').focus();
